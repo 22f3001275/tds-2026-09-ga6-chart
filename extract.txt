@@ -1,10 +1,10 @@
-Extraction method (reproducible)
-1. Request the authenticated question page (interactive chart HTML) and save it locally.
-2. The page embeds `const {type,points}={...}` JSON: each point has a date label (D01..D12),
-   a plot "bucket" (coarse height, 1 unit = 5k USD, only for sanity checking) and a base64 PNG
-   (96x33, pixel-font digits) showing the exact whole-dollar revenue (the tooltip image).
-3. Decode every PNG, composite on white, upscale (nearest neighbour) and read the digits
-   visually (tesseract was unreliable on the pixel font). Cross-check each value against
-   bucket*5000 (all agree within ~2.5k).
-4. The assignment ID is printed in the page text ("Assignment ID: <code>...").
-5. Write report.json as {"assignment": ID, "values": {"D01": int, ...}}.
+Extraction method
+1. Fetch the chart page (authenticated GET to the question-data endpoint) and save the HTML.
+2. The page source embeds `const {type,points}={...}` with 12 points (D01..D12). Each point has a
+   "bucket" (coarse axis height, 5k per unit) and an "image": a base64 PNG of the exact
+   revenue digits (pixel-font), shown in the tooltip. The data has no numeric revenue field.
+3. Decode each base64 PNG, composite onto white, upscale 5x (nearest) and read the 5 digits.
+4. Cross-check each reading against bucket*5000 (all within ~±3k) to catch misread digits.
+5. The assignment ID is printed on the page ("Assignment ID: ...").
+6. Write report.json as {"assignment": ID, "values": {"D01": int, ...}}.
+Values are whole USD (y-axis labels are in thousands).
