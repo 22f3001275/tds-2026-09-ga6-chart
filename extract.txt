@@ -1,5 +1,10 @@
-Method (placeholder until a chart window opens; replaced at that commit):
-1. Poll /night-chart-status every 30 s until active.
-2. Open the chart page and read the exact data from the page's own source/DOM (scripts, SVG attributes, tooltips).
-3. Map each date code (D01, D02, ...) to an integer dollar value; write report.json.
-4. Commit, then submit the commit permalink.
+Extraction method (reproducible)
+1. Request the authenticated question page (interactive chart HTML) and save it locally.
+2. The page embeds `const {type,points}={...}` JSON: each point has a date label (D01..D12),
+   a plot "bucket" (coarse height, 1 unit = 5k USD, only for sanity checking) and a base64 PNG
+   (96x33, pixel-font digits) showing the exact whole-dollar revenue (the tooltip image).
+3. Decode every PNG, composite on white, upscale (nearest neighbour) and read the digits
+   visually (tesseract was unreliable on the pixel font). Cross-check each value against
+   bucket*5000 (all agree within ~2.5k).
+4. The assignment ID is printed in the page text ("Assignment ID: <code>...").
+5. Write report.json as {"assignment": ID, "values": {"D01": int, ...}}.
