@@ -1,0 +1,5 @@
+Method (placeholder until a chart window opens; replaced at that commit):
+1. Poll /night-chart-status every 30 s until active.
+2. Open the chart page and read the exact data from the page's own source/DOM (scripts, SVG attributes, tooltips).
+3. Map each date code (D01, D02, ...) to an integer dollar value; write report.json.
+4. Commit, then submit the commit permalink.
